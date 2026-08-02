@@ -1,0 +1,6 @@
+{
+  "name": "Interview Practice Studio",
+  "description": "An interactive mock interview platform with real-time voice, candidate profile customization, resume analysis, and performance analytics.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
