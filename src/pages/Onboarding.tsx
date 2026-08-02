@@ -198,30 +198,47 @@ export const Onboarding: React.FC = () => {
 
         {/* Section 3: Difficulty Selection */}
         <div className="space-y-3">
-          <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-blue-600" /> 3. Select Interview Difficulty
+          <label className="block text-xs font-bold uppercase tracking-wider text-amber-950 flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-pink-600" /> 3. Select Interview Difficulty & Question Count
           </label>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
-              { level: 'Easy', desc: 'Behavioral emphasis & foundational core concepts', color: 'hover:border-emerald-300' },
-              { level: 'Medium', desc: 'Standard technical depth, scenario questions & trade-offs', color: 'hover:border-blue-300' },
-              { level: 'Hard', desc: 'Advanced architecture, deep edge cases & optimization challenges', color: 'hover:border-indigo-300' }
-            ].map(({ level, desc, color }) => (
+              {
+                level: 'Easy',
+                count: '5 Questions',
+                desc: 'Foundational concepts, core fundamentals, behavioral scenarios',
+                badgeBg: 'bg-emerald-100 text-emerald-800'
+              },
+              {
+                level: 'Medium',
+                count: '10 Questions',
+                desc: 'System architecture, trade-off analysis, practical scenario questions',
+                badgeBg: 'bg-pink-100 text-pink-800'
+              },
+              {
+                level: 'Hard',
+                count: '15 Questions',
+                desc: 'Advanced technical depth, edge cases, memory & latency optimization',
+                badgeBg: 'bg-amber-100 text-amber-900'
+              }
+            ].map(({ level, count, desc, badgeBg }) => (
               <div
                 key={level}
                 onClick={() => setDifficulty(level as InterviewDifficulty)}
                 className={`p-4 rounded-2xl border-2 transition-all cursor-pointer ${
                   difficulty === level
-                    ? 'border-slate-900 bg-slate-50/80 shadow-xs'
-                    : `border-slate-200 bg-white ${color}`
+                    ? 'border-rose-900 bg-rose-50/50 shadow-xs'
+                    : 'border-amber-200/80 bg-white hover:border-pink-300'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-sm font-bold text-slate-900">{level}</span>
-                  {difficulty === level && <CheckCircle2 className="w-4 h-4 text-slate-900" />}
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-sm font-bold text-stone-900">{level}</span>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${badgeBg}`}>
+                    {count}
+                  </span>
                 </div>
-                <p className="text-xs text-slate-500 leading-snug">{desc}</p>
+                <p className="text-xs text-stone-600 leading-snug">{desc}</p>
               </div>
             ))}
           </div>

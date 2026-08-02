@@ -139,8 +139,20 @@ export const InterviewScreen: React.FC = () => {
   const currentQIndex = Math.min(activeSession.questionsAskedCount - 1, activeSession.questions.length - 1);
   const currentQuestion = activeSession.questions[currentQIndex] || activeSession.questions[0];
 
+  const handleNextQuestionDirectly = () => {
+    if (currentQIndex + 1 < activeSession.questions.length) {
+      const nextCount = activeSession.questionsAskedCount + 1;
+      const nextQ = activeSession.questions[nextCount - 1];
+      const nextAiText = `Moving to Question ${nextCount} of ${activeSession.questions.length}: ${nextQ.text}`;
+      
+      submitAnswer(`[Skipped/Moved to next question]`, false);
+    } else {
+      handleFinishInterview();
+    }
+  };
+
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-stone-50/60 p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
+    <div className="min-h-[calc(100vh-4rem)] bg-[#fdfaf7] p-4 sm:p-6 lg:p-8 flex flex-col justify-between">
       <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
         {/* LEFT SIDE: AI Interviewer Avatar & Controls (4 Cols on LG) */}
         <div className="lg:col-span-4 space-y-4">
@@ -148,14 +160,14 @@ export const InterviewScreen: React.FC = () => {
             isSpeaking={isInterviewerSpeaking && !audioMuted}
             isListening={isUserRecording}
             interviewerName="Elena Vance"
-            interviewerRole="Senior Talent Acquisition Lead"
+            interviewerRole="Senior Technical Recruiter"
           />
 
           {/* Quick Audio Controls & Audio Spectrum */}
-          <div className="p-4 bg-white rounded-2xl border border-slate-200/80 shadow-2xs space-y-3">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
-              <span className="flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+          <div className="p-4 bg-white rounded-2xl border border-pink-200/70 shadow-2xs space-y-3">
+            <div className="flex items-center justify-between text-xs font-semibold text-stone-800">
+              <span className="flex items-center gap-1.5 text-pink-900">
+                <Sparkles className="w-3.5 h-3.5 text-pink-600" />
                 Interviewer Audio Channel
               </span>
               <button
@@ -163,19 +175,19 @@ export const InterviewScreen: React.FC = () => {
                   setAudioMuted(!audioMuted);
                   if (!audioMuted) speechManager.stopSpeaking();
                 }}
-                className="p-1 text-slate-400 hover:text-slate-600 rounded-md transition-colors"
+                className="p-1 text-stone-400 hover:text-stone-700 rounded-md transition-colors cursor-pointer"
                 title={audioMuted ? 'Unmute Audio' : 'Mute Audio'}
               >
-                {audioMuted ? <VolumeX className="w-4 h-4 text-red-500" /> : <Volume2 className="w-4 h-4 text-slate-600" />}
+                {audioMuted ? <VolumeX className="w-4 h-4 text-red-500" /> : <Volume2 className="w-4 h-4 text-pink-600" />}
               </button>
             </div>
 
             {/* Waveform Output */}
-            <div className="bg-slate-50 p-2 rounded-xl border border-slate-200/60 flex items-center justify-center">
+            <div className="bg-pink-50/50 p-2 rounded-xl border border-pink-200/60 flex items-center justify-center">
               <WaveformVisualizer
                 isActive={(isInterviewerSpeaking && !audioMuted) || isUserRecording}
                 barCount={20}
-                color={isUserRecording ? 'bg-emerald-500' : 'bg-blue-600'}
+                color={isUserRecording ? 'bg-emerald-500' : 'bg-pink-600'}
                 size="sm"
               />
             </div>
@@ -185,76 +197,89 @@ export const InterviewScreen: React.FC = () => {
         {/* CENTER: Current Question, Subtitles & Progress (5 Cols on LG) */}
         <div className="lg:col-span-5 space-y-4 flex flex-col justify-between h-full">
           {/* Top Question Header Box */}
-          <div className="p-6 bg-white rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div className="p-6 bg-white rounded-2xl border border-pink-200/70 shadow-xs space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-pink-100 pb-3">
               <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 bg-slate-900 text-white text-[11px] font-bold rounded-md uppercase tracking-wider">
+                <span className="px-2.5 py-1 bg-rose-900 text-white text-[11px] font-bold rounded-md uppercase tracking-wider">
                   Question {currentQIndex + 1} of {activeSession.questions.length}
                 </span>
-                <span className="px-2.5 py-1 bg-blue-50 text-blue-700 text-[11px] font-semibold rounded-md border border-blue-200/60">
+                <span className="px-2.5 py-1 bg-amber-100/80 text-amber-950 text-[11px] font-semibold rounded-md border border-amber-200">
                   {currentQuestion?.category || 'Technical'}
                 </span>
               </div>
 
               {/* Timer Pill */}
-              <div className="flex items-center gap-1.5 px-3 py-1 bg-slate-100/80 text-slate-700 font-mono text-xs font-semibold rounded-full border border-slate-200/60">
-                <Clock className="w-3.5 h-3.5 text-slate-500" />
+              <div className="flex items-center gap-1.5 px-3 py-1 bg-stone-100/80 text-stone-700 font-mono text-xs font-semibold rounded-full border border-stone-200">
+                <Clock className="w-3.5 h-3.5 text-pink-600" />
                 <span>{formatTime(timerSeconds)}</span>
               </div>
             </div>
 
             {/* Question Text */}
             <div>
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 leading-snug">
+              <h3 className="text-base sm:text-lg font-bold text-stone-900 leading-snug">
                 "{currentQuestion?.text}"
               </h3>
-              <p className="text-xs text-slate-500 mt-2 flex items-center gap-1.5">
-                <HelpCircle className="w-3.5 h-3.5 text-blue-500" />
-                <span>Tips: Frame your answer using STAR (Situation, Task, Action, Result).</span>
+              <p className="text-xs text-stone-500 mt-2 flex items-center gap-1.5">
+                <HelpCircle className="w-3.5 h-3.5 text-pink-600" />
+                <span>Tip: Frame your response with specific architectural or project examples.</span>
               </p>
             </div>
           </div>
 
           {/* Real-time Speech Subtitles Box */}
-          <div className="p-5 bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-2xl border border-slate-700 shadow-md flex-1 flex flex-col justify-between">
-            <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+          <div className="p-5 bg-gradient-to-r from-stone-900 via-rose-950 to-amber-950 text-white rounded-2xl border border-pink-300/30 shadow-md flex-1 flex flex-col justify-between">
+            <div className="flex items-center justify-between text-xs font-mono text-pink-200/80 mb-2">
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-blue-400 animate-ping" />
-                Live Subtitles
+                <span className="w-2 h-2 rounded-full bg-pink-400 animate-ping" />
+                Live Interviewer Subtitles
               </span>
-              <span>Elena (AI Recruiter)</span>
+              <span>Elena (Technical Lead)</span>
             </div>
 
-            <p className="text-sm text-slate-100 font-medium italic leading-relaxed my-2 min-h-[60px]">
+            <p className="text-sm text-pink-50 font-medium italic leading-relaxed my-2 min-h-[60px]">
               {currentSubtitles ? `"${currentSubtitles}"` : "Listening to candidate..."}
             </p>
 
-            <div className="pt-2 border-t border-slate-700/60 flex items-center justify-between text-[11px] text-slate-400">
-              <span>Difficulty: {activeSession.difficulty}</span>
+            <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-pink-200/70">
+              <span>Difficulty: {activeSession.difficulty} ({activeSession.questions.length} Qs)</span>
               <span>Target Role: {activeSession.role}</span>
             </div>
           </div>
 
-          {/* End Interview Action Button */}
-          <button
-            onClick={handleFinishInterview}
-            disabled={isSubmitting}
-            className="w-full py-3 bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs rounded-xl border border-red-200 transition-colors flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <Square className="w-3.5 h-3.5 fill-red-600" />
-            <span>Wrap Up & Evaluate Interview</span>
-          </button>
+          {/* Controls: Skip/Next Question & End Interview */}
+          <div className="flex items-center gap-3">
+            {currentQIndex + 1 < activeSession.questions.length && (
+              <button
+                onClick={handleNextQuestionDirectly}
+                disabled={isSubmitting}
+                className="flex-1 py-3 bg-pink-50 hover:bg-pink-100 text-pink-900 font-bold text-xs rounded-xl border border-pink-200/80 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Next Question ({currentQIndex + 2}/{activeSession.questions.length})</span>
+                <ChevronRight className="w-4 h-4 text-pink-700" />
+              </button>
+            )}
+
+            <button
+              onClick={handleFinishInterview}
+              disabled={isSubmitting}
+              className="py-3 px-5 bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-xs rounded-xl border border-rose-300 transition-colors flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <Square className="w-3.5 h-3.5 fill-rose-700" />
+              <span>Finish & Grade Interview</span>
+            </button>
+          </div>
         </div>
 
         {/* RIGHT SIDE: Conversation History & Real-time Answer Input (3 Cols on LG) */}
-        <div className="lg:col-span-3 bg-white rounded-2xl border border-slate-200/80 shadow-xs flex flex-col h-[580px]">
+        <div className="lg:col-span-3 bg-white rounded-2xl border border-pink-200/70 shadow-xs flex flex-col h-[580px]">
           {/* Panel Header */}
-          <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50 rounded-t-2xl">
-            <h4 className="text-xs font-bold text-slate-900 uppercase tracking-wider flex items-center gap-1.5">
-              <MessageSquare className="w-4 h-4 text-blue-600" /> Live Conversation
+          <div className="p-4 border-b border-pink-100 flex items-center justify-between bg-amber-50/40 rounded-t-2xl">
+            <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider flex items-center gap-1.5">
+              <MessageSquare className="w-4 h-4 text-pink-600" /> Live Conversation
             </h4>
-            <span className="text-[10px] bg-slate-200 text-slate-700 font-bold px-2 py-0.5 rounded-full">
-              {activeSession.messages.length} messages
+            <span className="text-[10px] bg-pink-100 text-pink-900 font-bold px-2 py-0.5 rounded-full border border-pink-200/60">
+              {activeSession.messages.length} msgs
             </span>
           </div>
 
@@ -265,18 +290,18 @@ export const InterviewScreen: React.FC = () => {
                 key={m.id}
                 className={`p-3 rounded-xl text-xs leading-relaxed ${
                   m.sender === 'user'
-                    ? 'bg-blue-600 text-white ml-4 shadow-xs'
-                    : 'bg-slate-100/90 text-slate-800 border border-slate-200/70 mr-4'
+                    ? 'bg-rose-900 text-white ml-4 shadow-xs'
+                    : 'bg-amber-50/80 text-stone-800 border border-amber-200/60 mr-4'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1 opacity-75 font-mono text-[10px]">
+                <div className="flex items-center justify-between mb-1 opacity-80 font-mono text-[10px]">
                   <span>{m.sender === 'user' ? 'You' : 'Elena'}</span>
                   <span>{m.timestamp}</span>
                 </div>
                 <p>{m.text}</p>
 
                 {m.feedbackSnippet && (
-                  <div className="mt-2 pt-2 border-t border-slate-200 text-[10px] text-blue-700 font-medium italic">
+                  <div className="mt-2 pt-2 border-t border-pink-200/60 text-[10px] text-pink-800 font-medium italic">
                     💡 {m.feedbackSnippet}
                   </div>
                 )}
@@ -285,10 +310,10 @@ export const InterviewScreen: React.FC = () => {
           </div>
 
           {/* User Response Input Controls */}
-          <div className="p-3 border-t border-slate-100 bg-slate-50/50 rounded-b-2xl space-y-2">
+          <div className="p-3 border-t border-pink-100 bg-stone-50/60 rounded-b-2xl space-y-2">
             {/* Interim voice recognition text indicator */}
             {isUserRecording && interimSpeechText && (
-              <p className="text-[11px] text-emerald-600 font-medium italic px-1 truncate">
+              <p className="text-[11px] text-pink-700 font-medium italic px-1 truncate">
                 Transcribing: "{interimSpeechText}"
               </p>
             )}
@@ -298,9 +323,9 @@ export const InterviewScreen: React.FC = () => {
                 type="text"
                 value={inputText}
                 onChange={(e) => setInputText(e.target.value)}
-                placeholder={isUserRecording ? 'Listening to your voice...' : 'Type or record your answer...'}
+                placeholder={isUserRecording ? 'Listening to your voice...' : 'Type or speak your answer...'}
                 disabled={isSubmitting}
-                className="flex-1 px-3 py-2 bg-white border border-slate-200 rounded-lg text-xs text-slate-900 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
+                className="flex-1 px-3 py-2 bg-white border border-pink-200/80 rounded-lg text-xs text-stone-900 focus:outline-hidden focus:ring-2 focus:ring-pink-500/20 focus:border-pink-500"
               />
 
               {/* Voice Microphone Record Button */}
@@ -309,19 +334,19 @@ export const InterviewScreen: React.FC = () => {
                 onClick={toggleRecording}
                 className={`p-2 rounded-lg border transition-all cursor-pointer ${
                   isUserRecording
-                    ? 'bg-red-500 text-white border-red-600 animate-pulse'
-                    : 'bg-white text-slate-700 hover:bg-slate-100 border-slate-200'
+                    ? 'bg-rose-600 text-white border-rose-700 animate-pulse'
+                    : 'bg-white text-stone-700 hover:bg-pink-50 border-pink-200'
                 }`}
                 title={isUserRecording ? 'Stop Recording' : 'Record Voice Answer'}
               >
-                {isUserRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+                {isUserRecording ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4 text-pink-600" />}
               </button>
 
               {/* Submit Button */}
               <button
                 type="submit"
                 disabled={!inputText.trim() || isSubmitting}
-                className="p-2 bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-white rounded-lg transition-colors cursor-pointer"
+                className="p-2 bg-rose-900 hover:bg-rose-950 disabled:opacity-40 text-white rounded-lg transition-colors cursor-pointer"
               >
                 <Send className="w-4 h-4" />
               </button>

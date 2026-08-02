@@ -21,38 +21,38 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-white/80 backdrop-blur-md border-b border-slate-200/80 transition-all">
+      <header className="sticky top-0 z-40 w-full bg-white/90 backdrop-blur-md border-b border-pink-200/60 transition-all">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           {/* Brand Logo & Name */}
           <Link to={isAuthenticated ? '/dashboard' : '/login'} className="flex items-center gap-2.5 group">
             <div className="flex items-center gap-2">
-              <span className="font-bold text-slate-900 text-base sm:text-lg tracking-tight group-hover:text-blue-600 transition-colors">
+              <span className="font-bold text-stone-900 text-base sm:text-lg tracking-tight group-hover:text-pink-700 transition-colors">
                 {user?.fullName || 'Haritha Maddali'}
               </span>
-              <span className="text-xs text-slate-400 font-normal hidden sm:inline border-l border-slate-200 pl-2">
-                Interview Practice
+              <span className="text-xs text-amber-900/60 font-normal hidden sm:inline border-l border-pink-200/80 pl-2">
+                Interview Practice Studio
               </span>
             </div>
           </Link>
 
           {/* Center Navigation links */}
           {isAuthenticated && (
-            <nav className="hidden md:flex items-center gap-1 bg-slate-100/70 p-1 rounded-full border border-slate-200/60 text-xs font-medium text-slate-600">
+            <nav className="hidden md:flex items-center gap-1 bg-amber-50/70 p-1 rounded-full border border-pink-200/60 text-xs font-medium text-stone-700">
               <Link
                 to="/dashboard"
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
-                  isActive('/dashboard') ? 'bg-white text-slate-900 shadow-xs font-semibold' : 'hover:text-slate-900'
+                  isActive('/dashboard') ? 'bg-white text-rose-950 shadow-xs font-bold' : 'hover:text-stone-900'
                 }`}
               >
-                <LayoutDashboard className="w-3.5 h-3.5" /> Dashboard
+                <LayoutDashboard className="w-3.5 h-3.5 text-pink-700" /> Dashboard
               </Link>
               <Link
                 to="/onboarding"
                 className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-all ${
-                  isActive('/onboarding') ? 'bg-white text-slate-900 shadow-xs font-semibold' : 'hover:text-slate-900'
+                  isActive('/onboarding') ? 'bg-white text-rose-950 shadow-xs font-bold' : 'hover:text-stone-900'
                 }`}
               >
-                <PlusCircle className="w-3.5 h-3.5" /> Start Practice
+                <PlusCircle className="w-3.5 h-3.5 text-pink-700" /> Practice Session
               </Link>
             </nav>
           )}
